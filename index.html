@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 内容安全策略：仅允许同源脚本与样式 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';">
+  <title>五子棋 Gomoku</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <h1>五 子 棋</h1>
+    <div id="game-container">
+      <!-- Canvas 棋盘由 JS 动态设置尺寸 -->
+      <canvas id="board-canvas"></canvas>
+    </div>
+    <div id="status-bar">
+      <span id="turn-indicator" class="black-turn">当前回合：黑棋</span>
+      <span id="timer-display">00:00</span>
+      <div id="btn-group">
+        <button id="undo-btn" disabled>悔棋</button>
+        <button id="restart-btn">重新开始</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 胜利/平局弹窗（默认隐藏） -->
+  <div id="overlay" class="hidden">
+    <div id="overlay-content">
+      <p id="overlay-message"></p>
+      <button id="overlay-restart-btn">再来一局</button>
+    </div>
+  </div>
+
+  <!-- ES 模块入口 -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
